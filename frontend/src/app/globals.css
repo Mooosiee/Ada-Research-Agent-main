@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+/* ─── Verdigris Deep Research Design Tokens (Blueprint & Design Guide) ─── */
+:root {
+  /* Surface Layers (Light Default) */
+  --paper: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-2: #F1F0EB;
+  --surface-3: #E8E6DE;
+
+  /* Hairlines */
+  --line: #E4E1D8;
+  --line-strong: #C9C5B9;
+
+  /* Ink / Typography */
+  --ink: #1E1C17;
+  --ink-2: #5E594D;
+  --ink-3: #6F6B61;
+  --ink-4: #928E83;
+
+  /* Verdigris Accent (Project Identity) */
+  --accent: #27685B;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E5F0EB;
+
+  /* Semantic Claim & Verification Status */
+  --ok: #4C7A34;
+  --ok-soft: #E6F2EB;
+  --warn: #A8700F;
+  --warn-soft: #F7EEDB;
+  --bad: #A63F2B;
+  --bad-soft: #FAEAEA;
+  --info: #34597A;
+  --info-soft: #E8F0F7;
+
+  /* Font Families */
+  --font-sans: var(--font-instrument-sans, 'Instrument Sans', system-ui, -apple-system, sans-serif);
+  --font-serif: var(--font-source-serif, 'Source Serif 4', Georgia, serif);
+  --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono', monospace);
+
+  /* Legacy variable aliases for component compatibility */
+  --bg-base: var(--paper);
+  --bg-surface: var(--surface);
+  --bg-elevated: var(--surface-2);
+  --bg-overlay: var(--surface);
+  --border-subtle: var(--line);
+  --border-default: var(--line-strong);
+  --border-strong: var(--line-strong);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-disabled: var(--ink-3);
+  --accent-neutral: var(--ink);
+  --accent-neutral-muted: var(--ink-3);
+}
+
+.dark {
+  /* Surface Layers (Dark) */
+  --paper: #141311;
+  --surface: #1C1B17;
+  --surface-2: #24231E;
+  --surface-3: #2D2B24;
+
+  /* Hairlines */
+  --line: #333027;
+  --line-strong: #484437;
+
+  /* Ink / Typography */
+  --ink: #ECE8DE;
+  --ink-2: #B3AD9E;
+  --ink-3: #837E70;
+  --ink-4: #5C584E;
+
+  /* Verdigris Accent (Dark Mode) */
+  --accent: #4EA594;
+  --accent-ink: #0D1917;
+  --accent-soft: #1A2E28;
+
+  /* Semantic Claim & Verification Status */
+  --ok: #8DBA70;
+  --ok-soft: #1B2A1E;
+  --warn: #D9A441;
+  --warn-soft: #302717;
+  --bad: #E0806C;
+  --bad-soft: #331B19;
+  --info: #5B8EB5;
+  --info-soft: #1B2631;
+
+  /* Legacy variable aliases */
+  --bg-base: var(--paper);
+  --bg-surface: var(--surface);
+  --bg-elevated: var(--surface-2);
+  --bg-overlay: var(--surface);
+  --border-subtle: var(--line);
+  --border-default: var(--line-strong);
+  --border-strong: var(--line-strong);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-disabled: var(--ink-3);
+  --accent-neutral: var(--ink);
+  --accent-neutral-muted: var(--ink-3);
+}
+
+/* ─── Typography & Base Resets ──────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+
+  /* Quiet hairline scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* ─── Keyframe Animations (Strictly Understated) ─────────────────── */
+@keyframes quiet-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes fade-highlight {
+  0% { background-color: var(--accent-soft); }
+  100% { background-color: transparent; }
+}
+
+.animate-quiet-pulse {
+  animation: quiet-pulse 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+.animate-feed-highlight {
+  animation: fade-highlight 1.2s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* ─── Clean Geometry & Hairline Surface Classes ─────────────────── */
+.hairline {
+  border: 1px solid var(--line);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+.hairline-l {
+  border-left: 1px solid var(--line);
+}
+.hairline-r {
+  border-right: 1px solid var(--line);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.surface-elevated {
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.surface-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* ─── Buttons & Interactive Controls (Hairline, Not Pill) ───────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 550;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: opacity 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+.btn-primary:active {
+  opacity: 0.84;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background-color: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  transition: all 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-secondary:hover {
+  background-color: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: transparent;
+  color: var(--bad);
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+.btn-ghost-danger:hover {
+  background-color: var(--bad-soft);
+  border-color: var(--bad);
+}
+
+/* Quiet Chip (4px radius) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background-color: var(--surface);
+  transition: all 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.chip-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 550;
+}
+
+/* Verifiable Citation Receipt Badge */
+.citation-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  margin: 0 0.15rem;
+  transition: all 120ms ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.citation-badge:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Form Inputs */
+.input-base {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 6px;
+  transition: all 120ms ease;
+  outline: none;
+}
+.input-base::placeholder { color: var(--ink-3); }
+.input-base:focus {
+  border-color: var(--accent);
+}
+
+/* ─── Print & PDF Export ───────────────────────────────────────── */
+@media print {
+  header, nav, .no-print, button { display: none !important; }
+  body, main {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+  }
+}
