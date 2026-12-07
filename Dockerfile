@@ -21,5 +21,4 @@ COPY packages ./packages
 RUN mkdir -p /app/uploads /app/dossiers /app/qdrant_data /app/data
 
 EXPOSE 8000
-
 CMD ["uvicorn", "engine.server:app", "--host", "0.0.0.0", "--port", "8000"]
