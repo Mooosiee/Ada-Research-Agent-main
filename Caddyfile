@@ -2,6 +2,7 @@
 # Set DOMAIN_NAME=ada.yourdomain.com in .env for automatic Let's Encrypt HTTPS,
 # or leave DOMAIN_NAME unset to serve on :80 via EC2 Public IP.
 
+
 {$DOMAIN_NAME::80} {
     # Reverse proxy API requests to FastAPI backend
     handle /api/* {
@@ -20,3 +21,4 @@
     # Enable compression
     encode gzip zstd
 }
+
